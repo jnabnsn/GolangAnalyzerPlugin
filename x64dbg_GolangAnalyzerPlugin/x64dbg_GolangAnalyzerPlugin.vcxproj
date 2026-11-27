@@ -86,6 +86,8 @@
     <LinkIncremental>false</LinkIncremental>
     <TargetExt>.dp64</TargetExt>
     <OutDir>$(SolutionDir)bin\x64\</OutDir>
+    <ExternalIncludePath>D:\tools\x64dbg_2024-10-18_Mod_Green\x64dbg_2024-10-18_Mod_Green;$(ExternalIncludePath)</ExternalIncludePath>
+    <LibraryPath>D:\tools\x64dbg_2024-10-18_Mod_Green\x64dbg_2024-10-18_Mod_Green;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -167,6 +169,7 @@
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <ErrorReporting>None</ErrorReporting>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ConformanceMode>false</ConformanceMode>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>

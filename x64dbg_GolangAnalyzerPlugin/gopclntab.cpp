@@ -149,11 +149,12 @@ bool analyze_file_name(GOPCLNTAB* gopclntab)
 
 bool get_gopclntab(GOPCLNTAB* gopclntab)
 {
-#define GOPCLNTAB_MAGIC_COUNT 4
+#define GOPCLNTAB_MAGIC_COUNT 5
     uint8_t gopclntab_magic[GOPCLNTAB_MAGIC_COUNT][4] = {
         { 0xfb, 0xff, 0xff, 0xff },
         { 0xfa, 0xff, 0xff, 0xff },
         { 0xf0, 0xff, 0xff, 0xff },
+        { 0xf1, 0xff, 0xff, 0xff },
         { 0xf1, 0xff, 0xff, 0xff },
     };
     GO_VERSION go_version[GOPCLNTAB_MAGIC_COUNT] = {
@@ -161,6 +162,7 @@ bool get_gopclntab(GOPCLNTAB* gopclntab)
         GO_VERSION::GO_116,
         GO_VERSION::GO_118,
         GO_VERSION::GO_120,
+        GO_VERSION::GO_122,
     };
 
     for (int i = 0; i < GOPCLNTAB_MAGIC_COUNT; i++)
@@ -172,6 +174,7 @@ bool get_gopclntab(GOPCLNTAB* gopclntab)
         {
             if (make_gopclntab(addr, go_version[i], gopclntab))
             {
+                goanalyzer_logprintf("0x%llx\n", addr);
                 return true;
             }
         }

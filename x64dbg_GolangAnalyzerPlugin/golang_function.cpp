@@ -1,5 +1,11 @@
 #include "golang_function.h"
+#include <map>
+#include <string>
 
+using namespace std;
+
+//extern map<string, uint64_t> func_map;;
+//extern std::vector<GoFunc> go_func_list;
 
 uint32_t read_pc_data(duint addr, uint32_t* i)
 {
@@ -68,6 +74,7 @@ bool pc_to_file_name(const GOPCLNTAB& gopclntab, duint func_info_addr, uint64_t 
         if (target_pc_offset <= pc_offset)
         {
             if (gopclntab.version == GO_VERSION::GO_116 || gopclntab.version == GO_VERSION::GO_118 || gopclntab.version == GO_VERSION::GO_120)
+            //if (gopclntab.version >= GO_VERSION::GO_116)
             {
                 uint32_t cu_offset = 0;
                 if (!read_dbg_memory(func_info_addr + functab_field_size + 4 * 7, &cu_offset, 4))
@@ -339,6 +346,9 @@ void set_functions_info(const std::vector<GoFunc>& go_func_list)
         }
         char func_comment[MAX_COMMENT_SIZE] = { 0 };
         _snprintf_s(func_comment, sizeof(func_comment), _TRUNCATE, "%s args:%d %s", go_func.name.c_str(), go_func.args_size, comment_map.at(0).c_str());
+        //goanalyzer_logprintf("%s\t0x%llx\n", go_func.name.c_str(), go_func.addr);
+        //goanalyzer_logprintf("%p\n", go_func.name);
+        //func_map.insert({"ÕÅÈý",1234});
         DbgSetCommentAt((duint)go_func.addr, func_comment);
     }
 }

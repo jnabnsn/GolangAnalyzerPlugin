@@ -9,6 +9,7 @@ enum class GO_VERSION
     GO_116,
     GO_118,
     GO_120,
+    GO_122,
 };
 
 struct GOPCLNTAB
